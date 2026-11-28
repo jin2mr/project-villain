@@ -370,3 +370,123 @@ registerReveal(".syndicate-brand");
 
 });
 
+
+// =========================================
+// CLASSIFIED FILE - ACCESS DENIED SOUND
+// =========================================
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  const banner = document.querySelector(
+    ".classified-banner"
+  );
+
+  if (!banner) return;
+
+  let audioContext;
+  let playing = false;
+
+  async function playDeniedSound() {
+
+    if (playing) return;
+
+    playing = true;
+
+    banner.classList.remove("access-denied");
+    void banner.offsetWidth;
+    banner.classList.add("access-denied");
+
+    try {
+
+      const AudioContext =
+        window.AudioContext ||
+        window.webkitAudioContext;
+
+      if (!AudioContext) return;
+
+      audioContext =
+        audioContext || new AudioContext();
+
+      await audioContext.resume();
+
+      const oscillator =
+        audioContext.createOscillator();
+
+      const gain =
+        audioContext.createGain();
+
+      const now = audioContext.currentTime;
+
+      oscillator.type = "sawtooth";
+
+      oscillator.frequency.setValueAtTime(
+        150, now
+      );
+
+      oscillator.frequency.setValueAtTime(
+        110, now + 0.15
+      );
+
+      gain.gain.setValueAtTime(
+        0.001, now
+      );
+
+      gain.gain.linearRampToValueAtTime(
+        0.12, now + 0.02
+      );
+
+      gain.gain.setValueAtTime(
+        0.12, now + 0.30
+      );
+
+      gain.gain.exponentialRampToValueAtTime(
+        0.001, now + 0.45
+      );
+
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+
+      oscillator.start(now);
+      oscillator.stop(now + 0.45);
+
+    } catch (error) {
+
+      console.warn("Audio unavailable", error);
+
+    } finally {
+
+      setTimeout(() => {
+        playing = false;
+        banner.classList.remove("access-denied");
+      }, 500);
+
+    }
+
+  }
+
+  banner.setAttribute("role", "button");
+  banner.setAttribute("tabindex", "0");
+
+  banner.setAttribute(
+    "aria-label",
+    "非公開情報：アクセス制限中"
+  );
+
+  banner.addEventListener(
+    "click",
+    playDeniedSound
+  );
+
+  banner.addEventListener("keydown", event => {
+
+    if (
+      event.key === "Enter" ||
+      event.key === " "
+    ) {
+      event.preventDefault();
+      playDeniedSound();
+    }
+
+  });
+
+});
