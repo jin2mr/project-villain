@@ -285,7 +285,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   registerReveal(".rel-banner");
 
-  registerReveal(".rel-visual");
+  registerReveal(".classified-banner");
 
   registerReveal(".syndicate-brand");
 
