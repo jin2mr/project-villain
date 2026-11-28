@@ -1,1 +1,449 @@
 
+/* =========================================
+   PROJECT VILLAIN
+   CINEMATIC DESIGN SYSTEM
+========================================= */
+
+:root {
+  --pv-yellow: #ffbf00;
+  --pv-gold: #80652d;
+  --pv-muted: #a39470;
+}
+
+/* =========================================
+   SCROLL PROGRESS
+========================================= */
+
+.pv-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: rgba(255,255,255,0.06);
+  pointer-events: none;
+}
+
+.pv-progress-bar {
+  width: 100%;
+  height: 100%;
+  background: var(--pv-yellow);
+  box-shadow: 0 0 8px rgba(255,191,0,0.5);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* =========================================
+   SECTION DESIGN
+========================================= */
+
+.content-section {
+  position: relative;
+  isolation: isolate;
+  scroll-margin-top: 75px;
+}
+
+/* 背景グリッド */
+
+.database-section::before,
+.relationship-section::before,
+.credits-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      rgba(180,150,80,0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(180,150,80,0.045) 1px,
+      transparent 1px
+    );
+
+  background-size: 35px 35px;
+}
+
+/* 工業的な細かなテクスチャ */
+
+.database-section::after,
+.relationship-section::after,
+.credits-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image:
+    repeating-linear-gradient(
+      117deg,
+      transparent 0,
+      transparent 7px,
+      rgba(255,255,255,0.018) 8px,
+      transparent 9px
+    ),
+    radial-gradient(
+      ellipse at 85% 10%,
+      rgba(180,145,60,0.09),
+      transparent 55%
+    );
+}
+
+/* =========================================
+   SECTION TITLES
+========================================= */
+
+.pv-section-heading {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto 30px;
+  text-align: left;
+}
+
+.pv-heading-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--pv-gold);
+}
+
+.pv-heading-code {
+  color: var(--pv-yellow);
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  line-height: 1.6;
+}
+
+/* バーコード */
+
+.pv-barcode {
+  flex-shrink: 0;
+  width: 55px;
+  height: 19px;
+  opacity: 0.7;
+
+  background: repeating-linear-gradient(
+    90deg,
+    #a38b50 0px,
+    #a38b50 1px,
+    transparent 1px,
+    transparent 3px,
+    #a38b50 3px,
+    #a38b50 5px,
+    transparent 5px,
+    transparent 8px
+  );
+}
+
+/* 背景の巨大な管理番号 */
+
+.pv-heading-number {
+  position: absolute;
+  top: 15px;
+  right: 0;
+  color: rgba(255,191,0,0.065);
+  font-family: monospace;
+  font-size: clamp(65px, 20vw, 120px);
+  font-weight: 900;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.content-section .pv-section-heading h2 {
+  position: relative;
+  margin: 22px 0 10px;
+  color: #eeeeee;
+  font-size: clamp(29px, 8vw, 52px);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: 2px;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.content-section .pv-section-heading > p {
+  margin: 0;
+  color: #c1a96d;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-align: left;
+}
+
+/* タイトル下の装飾線 */
+
+.pv-heading-line {
+  position: relative;
+  height: 1px;
+  margin-top: 20px;
+  background: #51472f;
+}
+
+.pv-heading-line::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 48px;
+  height: 3px;
+  background: var(--pv-yellow);
+  box-shadow: 0 0 10px rgba(255,191,0,0.2);
+}
+
+.pv-motion .pv-heading-line::before {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1s ease;
+}
+
+.pv-motion .pv-visible .pv-heading-line::before {
+  transform: scaleX(1);
+}
+
+/* =========================================
+   CINEMATIC SECTION TRANSITION
+========================================= */
+
+.pv-transition {
+  position: relative;
+  padding: 25px 20px;
+  overflow: hidden;
+  background: #090909;
+  text-align: center;
+  border-top: 1px solid #51472f;
+  border-bottom: 1px solid #51472f;
+}
+
+.pv-transition::before,
+.pv-transition::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 4px;
+
+  background: repeating-linear-gradient(
+    135deg,
+    #a17b17 0px,
+    #a17b17 8px,
+    #151515 8px,
+    #151515 16px
+  );
+}
+
+.pv-transition::before {
+  top: 0;
+}
+
+.pv-transition::after {
+  bottom: 0;
+}
+
+.pv-transition-label {
+  display: block;
+  color: #9e8955;
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.pv-transition-title {
+  display: block;
+  margin-top: 8px;
+  color: var(--pv-yellow);
+  font-family: monospace;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.pv-transition-decoration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+  color: #80652d;
+  font-size: 9px;
+}
+
+.pv-transition-decoration::before,
+.pv-transition-decoration::after {
+  content: "";
+  width: 55px;
+  height: 1px;
+  background: #51472f;
+}
+
+/* =========================================
+   CHARACTER CARD ENHANCEMENT
+========================================= */
+
+.db-card {
+  position: relative;
+}
+
+.db-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border-top: 2px solid var(--pv-yellow);
+  border-left: 2px solid var(--pv-yellow);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.db-card::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 14px;
+  height: 14px;
+  border-right: 2px solid var(--pv-yellow);
+  border-bottom: 2px solid var(--pv-yellow);
+  pointer-events: none;
+}
+
+.db-photo {
+  border-bottom: 2px solid #a17b17;
+}
+
+.db-card .db-info {
+  background-image: linear-gradient(
+    135deg,
+    rgba(255,191,0,0.035),
+    transparent 60%
+  );
+}
+
+/* =========================================
+   STAFF CARD ENHANCEMENT
+========================================= */
+
+.staff-card {
+  position: relative;
+}
+
+.staff-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 17px;
+  height: 17px;
+  border-top: 2px solid var(--pv-yellow);
+  border-left: 2px solid var(--pv-yellow);
+  pointer-events: none;
+}
+
+.staff-card::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 12px;
+  height: 12px;
+  border-right: 2px solid var(--pv-yellow);
+  border-bottom: 2px solid var(--pv-yellow);
+  pointer-events: none;
+}
+
+/* =========================================
+   SCROLL REVEAL
+========================================= */
+
+.pv-motion .pv-reveal {
+  opacity: 0;
+  translate: 0 20px;
+
+  transition:
+    opacity 0.85s ease,
+    translate 0.85s ease;
+
+  transition-delay: var(--pv-delay, 0ms);
+}
+
+.pv-motion .pv-reveal.pv-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* =========================================
+   RELATIONSHIP CONNECTION ANIMATION
+========================================= */
+
+.pv-motion .rel-visual .rel-connections {
+  opacity: 0;
+  transition: opacity 1.4s ease 0.3s;
+}
+
+.pv-motion .rel-visual.pv-visible .rel-connections {
+  opacity: 1;
+}
+
+.pv-motion .rel-visual .rel-node {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  transition-delay: var(--pv-delay, 0ms);
+}
+
+.pv-motion .rel-visual.pv-visible .rel-node {
+  opacity: 1;
+}
+
+/* =========================================
+   HERO INTRO
+========================================= */
+
+.pv-motion .hero-title {
+  animation: pvHeroIntro 1.8s ease both;
+}
+
+@keyframes pvHeroIntro {
+  from {
+    opacity: 0;
+    filter: blur(5px);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .pv-motion .pv-reveal,
+  .pv-motion .rel-visual .rel-node,
+  .pv-motion .rel-visual .rel-connections {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+
+  .pv-motion .hero-title {
+    animation: none;
+  }
+
+  .pv-motion .pv-heading-line::before {
+    transform: none;
+    transition: none;
+  }
+
+}
+
