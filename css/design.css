@@ -518,3 +518,52 @@
   }
 
 }
+
+
+/* =========================================
+   CLASSIFIED FILE - ACCESS DENIED EFFECT
+========================================= */
+
+.classified-banner {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.classified-banner.access-denied {
+  animation: accessDenied 0.45s ease;
+}
+
+@keyframes accessDenied {
+
+  0%, 100% {
+    transform: translateX(0);
+  }
+
+  15%, 45%, 75% {
+    transform: translateX(-3px);
+    border-color: #ff3333;
+    box-shadow: 0 0 18px rgba(255,0,0,0.5);
+  }
+
+  30%, 60%, 90% {
+    transform: translateX(3px);
+    border-color: #ff3333;
+    box-shadow: 0 0 18px rgba(255,0,0,0.5);
+  }
+
+}
+
+.classified-banner:focus-visible {
+  outline: 2px solid #ffbf00;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .classified-banner.access-denied {
+    animation: none;
+    border-color: #ff3333;
+  }
+
+}
