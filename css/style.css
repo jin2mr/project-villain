@@ -789,3 +789,395 @@ body:has(.db-dialog[open]) {
   background: #ffbf00;
   color: #101010;
 }
+
+
+/* =================================
+   RELATIONSHIP - INTELLIGENCE REPORT
+================================= */
+
+.relationship-section {
+  padding: 65px 20px;
+}
+
+/* 大型リンクバナー */
+
+.rel-banner {
+  display: block;
+  position: relative;
+  max-width: 650px;
+  margin: 25px auto 0;
+  background: #141414;
+  border: 1px solid #80652d;
+  color: #eeeeee;
+  text-decoration: none;
+  overflow: hidden;
+  transition: border-color 0.4s,
+              box-shadow 0.4s;
+}
+
+.rel-banner:hover,
+.rel-banner:focus-visible {
+  border-color: #ffbf00;
+  box-shadow: 0 0 25px rgba(255,191,0,0.15);
+}
+
+/* 機密資料ヘッダー */
+
+.rel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 12px;
+  background: #191815;
+  border-bottom: 1px solid #685326;
+  color: #ffbf00;
+  font-family: monospace;
+  font-size: clamp(8px, 2.5vw, 12px);
+  letter-spacing: 1px;
+}
+
+/* 相関図ビジュアル */
+
+.rel-visual {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 340 / 300;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(255,191,0,0.09),
+      transparent 65%
+    ),
+    linear-gradient(
+      rgba(255,255,255,0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,0.045) 1px,
+      transparent 1px
+    ),
+    #111111;
+
+  background-size:
+    100% 100%,
+    20px 20px,
+    20px 20px,
+    100% 100%;
+}
+
+/* 円形軌道と接続線 */
+
+.rel-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.rel-orbit {
+  fill: none;
+  stroke: #8c7237;
+  stroke-width: 0.8;
+  stroke-dasharray: 3 7;
+}
+
+.rel-orbit-inner {
+  fill: none;
+  stroke: #685326;
+  stroke-width: 0.5;
+}
+
+.rel-connections {
+  stroke: #b79b54;
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+  opacity: 0.75;
+}
+
+/* キャラクター画像 */
+
+.rel-node {
+  position: absolute;
+  width: 17%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+.rel-node img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid #b79b54;
+  box-shadow: 0 0 12px rgba(255,191,0,0.12);
+  transition: filter 0.4s;
+}
+
+.rel-node span {
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 5px;
+  background: #101010;
+  border: 1px solid #554727;
+  color: #d5b86d;
+  font-family: monospace;
+  font-size: clamp(8px, 2.4vw, 12px);
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+/* 6人の配置 */
+
+.rel-karind {
+  left: 50%;
+  top: 14%;
+}
+
+.rel-zinnia {
+  left: 80.88%;
+  top: 31.33%;
+}
+
+.rel-noa {
+  left: 80.88%;
+  top: 68.67%;
+}
+
+.rel-mammon {
+  left: 50%;
+  top: 86%;
+}
+
+.rel-lambda {
+  left: 19.12%;
+  top: 68.67%;
+}
+
+.rel-leon {
+  left: 19.12%;
+  top: 31.33%;
+}
+
+/* 中央のUSER */
+
+.rel-user {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  width: 23%;
+  aspect-ratio: 1 / 1;
+  border: 1px solid #ffbf00;
+  border-radius: 50%;
+  background: #1c190f;
+  box-shadow: 0 0 20px rgba(255,191,0,0.2);
+  z-index: 3;
+}
+
+.rel-user::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px dashed #9c792a;
+  border-radius: 50%;
+}
+
+.rel-user strong {
+  color: #ffbf00;
+  font-size: clamp(14px, 5vw, 27px);
+  letter-spacing: 2px;
+}
+
+.rel-user span {
+  color: #dddddd;
+  font-size: clamp(8px, 2.4vw, 12px);
+}
+
+/* 四隅の装飾 */
+
+.rel-corner {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border-color: #ffbf00;
+  border-style: solid;
+  border-width: 0;
+}
+
+.corner-tl {
+  top: 10px;
+  left: 10px;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.corner-tr {
+  top: 10px;
+  right: 10px;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+
+.corner-bl {
+  bottom: 10px;
+  left: 10px;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+
+.corner-br {
+  bottom: 10px;
+  right: 10px;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+/* ゆっくり動くスキャンライン */
+
+.rel-scan {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: rgba(255,191,0,0.45);
+  box-shadow: 0 0 18px rgba(255,191,0,0.3);
+  animation: relScan 7s linear infinite;
+  pointer-events: none;
+  z-index: 4;
+}
+
+@keyframes relScan {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.7;
+  }
+
+  90% {
+    opacity: 0.7;
+  }
+
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+/* バナー下部 */
+
+.rel-body {
+  padding: 22px 18px;
+  border-top: 1px solid #685326;
+  text-align: center;
+}
+
+.rel-document {
+  color: #999999;
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.rel-body h3 {
+  margin: 22px 0 12px;
+  color: #eeeeee;
+  font-size: clamp(20px, 6vw, 32px);
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.rel-body p {
+  margin: 0;
+  color: #aaaaaa;
+  font-size: 13px;
+  line-height: 2;
+  letter-spacing: 1px;
+}
+
+/* アクセスボタン */
+
+.rel-access {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  margin-top: 25px;
+  padding: 17px 10px;
+  background: #ffbf00;
+  color: #101010;
+  border: 1px solid #ffbf00;
+  transition: background 0.3s,
+              color 0.3s;
+}
+
+.rel-access strong {
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+.rel-access span {
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+.rel-banner:hover .rel-access {
+  background: #101010;
+  color: #ffbf00;
+}
+
+.rel-banner:hover .rel-node img {
+  filter: brightness(1.15);
+}
+
+/* PC表示 */
+
+@media (min-width: 768px) {
+
+  .relationship-section {
+    padding: 80px 40px;
+  }
+
+  .rel-body {
+    padding: 30px;
+  }
+
+  .rel-header {
+    padding: 18px 20px;
+  }
+
+}
+
+/* アニメーション軽減設定 */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .rel-scan {
+    animation: none;
+    display: none;
+  }
+
+  .rel-banner,
+  .rel-access,
+  .rel-node img {
+    transition: none;
+  }
+
+}
