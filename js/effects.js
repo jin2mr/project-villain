@@ -283,12 +283,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   registerReveal(".db-card", 100);
 
-  registerReveal(".rel-banner");
-
-  registerReveal(".classified-banner");
-
-  registerReveal(".syndicate-brand");
-
+　registerReveal(".rel-banner");
+registerReveal(".rel-visual");
+registerReveal(".classified-banner");
+registerReveal(".syndicate-brand");
+  
   registerReveal(".staff-card", 120);
 
   registerReveal(".credits-thanks");
