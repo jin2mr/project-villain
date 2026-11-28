@@ -263,3 +263,73 @@
   }
 
 }
+
+
+/* =================================
+   PROJECT SYNDICATE BRAND
+================================= */
+
+.syndicate-brand {
+  position: relative;
+  max-width: 650px;
+  margin: 30px auto 35px;
+  padding: 30px 15px;
+  text-align: center;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(180,150,80,0.09),
+    transparent 70%
+  );
+}
+
+.syndicate-label {
+  color: #bda15e;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.syndicate-logo {
+  display: block;
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  margin: 25px auto 20px;
+  filter: drop-shadow(
+    0 0 18px rgba(220,190,120,0.15)
+  );
+}
+
+.syndicate-brand h3 {
+  margin: 0;
+  color: #eeeeee;
+  font-size: clamp(20px, 5.5vw, 30px);
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.syndicate-brand p {
+  margin: 10px 0 0;
+  color: #999999;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.syndicate-line {
+  width: 70px;
+  height: 2px;
+  margin: 25px auto 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffbf00,
+    transparent
+  );
+}
+
+@media (min-width: 768px) {
+  .syndicate-logo {
+    width: 150px;
+    height: 150px;
+  }
+}
