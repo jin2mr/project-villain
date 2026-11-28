@@ -1,148 +1,212 @@
 
 /* =================================
-   PROJECT VILLAIN - CREDITS
+   PROJECT VILLAIN
+   PRODUCTION TEAM
 ================================= */
 
 .credits-section {
-  padding: 80px 24px 45px;
+  padding: 65px 20px 40px;
   background: linear-gradient(
     180deg,
     #171717,
-    #0a0a0a 40%,
-    #050505
+    #0a0a0a 70%
   );
-  text-align: center;
 }
 
 .credits-subtitle {
-  color: #999999;
-  font-size: 12px;
-  letter-spacing: 3px;
-}
-
-/* 制作スタッフ */
-
-.credits-role {
-  max-width: 650px;
-  margin: 0 auto;
-  padding: 35px 10px;
-}
-
-.credits-role > span {
-  display: block;
-  color: #ffbf00;
-  font-size: 11px;
-  letter-spacing: 3px;
-  font-family: monospace;
-}
-
-.credits-role p {
-  margin: 10px 0 15px;
-  color: #999999;
+  color: #999;
   font-size: 12px;
   letter-spacing: 2px;
 }
 
-.credits-role h3 {
-  margin: 10px 0;
-  color: #eeeeee;
-  font-size: 23px;
-  font-weight: 500;
-  letter-spacing: 3px;
+.staff-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  max-width: 1000px;
+  margin: 30px auto 0;
 }
 
-.credits-role h3 a {
-  color: #eeeeee;
-  text-decoration: none;
-  transition: color 0.3s;
-}
+/* スタッフカード */
 
-.credits-role h3 a:hover,
-.credits-role h3 a:focus-visible {
-  color: #ffbf00;
-}
-
-/* キャラクタークリエイター */
-
-.credits-characters {
-  max-width: 650px;
-  margin: 10px auto 20px;
-  padding: 25px 0;
-  border-top: 1px solid #685326;
-  border-bottom: 1px solid #685326;
-}
-
-.credits-characters > h3 {
-  margin-bottom: 25px;
-  color: #ffbf00;
-  font-family: monospace;
-  font-size: 13px;
-  letter-spacing: 3px;
-}
-
-.credits-row {
+.staff-card {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 18px 5px;
-  border-bottom: 1px solid #292929;
-  text-align: left;
-}
-
-.credits-row:last-child {
-  border-bottom: none;
-}
-
-.credits-row > div {
+  flex-direction: column;
   min-width: 0;
+  padding: 14px;
+  background: linear-gradient(
+    135deg,
+    #1e1e1b,
+    #141414 70%
+  );
+  border: 1px solid #685326;
+  color: #eee;
+  text-decoration: none;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s,
+    transform 0.3s;
 }
 
-.credits-row strong {
-  display: block;
-  color: #eeeeee;
-  font-size: 12px;
+.staff-card:hover,
+.staff-card:focus-visible {
+  border-color: #ffbf00;
+  box-shadow: 0 0 20px rgba(255,191,0,0.12);
+  transform: translateY(-2px);
+}
+
+/* 管理番号 */
+
+.staff-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #403823;
+  font-family: monospace;
+  font-size: 10px;
   letter-spacing: 1px;
 }
 
-.credits-row small {
-  display: block;
-  margin-top: 7px;
-  color: #888888;
-  font-size: 11px;
-}
-
-.credits-row > a {
-  flex-shrink: 0;
+.staff-header span:first-child {
   color: #ffbf00;
-  font-size: 13px;
-  text-decoration: none;
-  transition: color 0.3s;
 }
 
-.credits-row > a:hover,
-.credits-row > a:focus-visible {
-  color: #ffffff;
+.staff-header span:last-child {
+  color: #888;
+  font-size: 9px;
 }
 
-/* スペシャルサンクス */
+/* プロフィール */
+
+.staff-main {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 15px;
+  padding: 20px 0;
+}
+
+.staff-avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 90px;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: #24231e;
+  border: 1px solid #80652d;
+}
+
+.staff-avatar > span {
+  color: #80652d;
+  font-family: monospace;
+  font-size: 36px;
+  font-weight: bold;
+}
+
+.staff-avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.staff-avatar img[hidden] {
+  display: none;
+}
+
+.staff-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.staff-info > small {
+  display: block;
+  color: #c7a653;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.staff-info h3 {
+  margin: 8px 0 12px;
+  color: #eee;
+  font-size: 23px;
+  font-weight: bold;
+  line-height: 1.3;
+  letter-spacing: 1px;
+  overflow-wrap: anywhere;
+}
+
+/* 担当役割 */
+
+.staff-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.staff-tags span {
+  padding: 4px 6px;
+  background: #29251c;
+  border: 1px solid #403823;
+  color: #ccc;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* プロフィールリンク */
+
+.staff-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid #403823;
+  color: #ffbf00;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.staff-footer span:last-child {
+  font-size: 19px;
+}
+
+/* SPECIAL THANKS */
 
 .credits-thanks {
-  margin-top: 20px;
+  max-width: 1000px;
+  margin: 40px auto 0;
+  padding: 25px 10px;
   border-top: 1px solid #685326;
   border-bottom: 1px solid #685326;
+  text-align: center;
+}
+
+.credits-thanks > span {
+  color: #c7a653;
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
 }
 
 .credits-thanks p {
-  color: #cccccc;
+  margin: 12px 0 0;
+  color: #aaa;
   font-size: 12px;
   line-height: 2;
 }
 
-/* エンディングロゴ */
+/* エンディング */
 
 .credits-ending {
-  padding: 70px 0 25px;
+  padding: 45px 0 15px;
+  text-align: center;
 }
 
 .credits-ending h3 {
@@ -153,10 +217,10 @@
 }
 
 .credits-ending p {
-  margin-top: 15px;
-  color: #888888;
+  margin-top: 12px;
+  color: #888;
   font-size: 12px;
-  letter-spacing: 4px;
+  letter-spacing: 3px;
 }
 
 /* PC表示 */
@@ -164,20 +228,38 @@
 @media (min-width: 768px) {
 
   .credits-section {
-    padding: 100px 40px 60px;
+    padding: 80px 40px 50px;
   }
 
-  .credits-row {
-    padding: 22px 10px;
+  .staff-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
   }
 
-  .credits-row strong {
-    font-size: 15px;
+  .staff-card {
+    padding: 20px;
   }
 
-  .credits-row > a {
-    font-size: 15px;
+  .staff-avatar {
+    width: 110px;
+  }
+
+  .staff-info h3 {
+    font-size: 26px;
   }
 
 }
 
+/* アニメーション軽減 */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .staff-card {
+    transition: none;
+  }
+
+  .staff-card:hover {
+    transform: none;
+  }
+
+}
