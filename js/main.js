@@ -59,3 +59,53 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 
+
+// =================================
+// STORY フェードイン演出
+// =================================
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  if (
+    !("IntersectionObserver" in window) ||
+    window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches
+  ) {
+    return;
+  }
+
+  const storyChapters =
+    document.querySelectorAll(".story-chapter");
+
+  const storyObserver = new IntersectionObserver(
+    (entries) => {
+
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+          entry.target.classList.add(
+            "story-visible"
+          );
+
+          storyObserver.unobserve(entry.target);
+
+        }
+
+      });
+
+    },
+    {
+      threshold: 0.12
+    }
+  );
+
+  storyChapters.forEach(chapter => {
+
+    chapter.classList.add("story-pending");
+    storyObserver.observe(chapter);
+
+  });
+
+});
