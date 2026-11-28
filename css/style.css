@@ -257,3 +257,138 @@ footer {
   }
 }
 
+
+/* =================================
+   STORY SECTION
+================================= */
+
+.story-section {
+  position: relative;
+  max-width: none;
+  padding: 65px 24px 50px;
+
+  background-image:
+    linear-gradient(
+      to bottom,
+      #101010 0%,
+      rgba(0,0,0,0.45) 10%,
+      rgba(0,0,0,0.55) 50%,
+      rgba(0,0,0,0.60) 85%,
+      #101010 100%
+    ),
+    url("../images/backgrounds/story-bg.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* STORY見出し */
+
+.story-section > h2,
+.story-section > .story-subtitle {
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.story-section > h2 {
+  color: #ffbf00;
+  font-size: 32px;
+  letter-spacing: 5px;
+}
+
+.story-section > .story-subtitle {
+  color: #cccccc;
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+/* 文章ブロック */
+
+.story-section .story-chapter {
+  max-width: 600px;
+  min-height: 48svh;
+  margin: auto;
+  padding: 50px 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+
+  text-align: center;
+  text-shadow:
+    0 2px 8px #000,
+    0 0 18px #000;
+}
+
+/* 本文 */
+
+.story-section .story-chapter p {
+  color: #eeeeee;
+  font-size: clamp(14px, 3.8vw, 17px);
+  line-height: 2.2;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+/* 強調文章 */
+
+.story-chapter h3 {
+  color: #ffffff;
+  font-size: clamp(21px, 6vw, 34px);
+  line-height: 1.7;
+  letter-spacing: 2px;
+  font-weight: 900;
+}
+
+.story-chapter .story-accent {
+  color: #ffbf00;
+}
+
+/* 最後のキャッチコピー */
+
+.story-finale .story-accent {
+  font-size: clamp(28px, 8vw, 48px);
+  font-weight: 900;
+  letter-spacing: 3px;
+  margin-top: 20px;
+}
+
+/* フェードイン演出 */
+
+.story-chapter.story-pending {
+  opacity: 0;
+  transform: translateY(25px);
+  transition:
+    opacity 1.2s ease,
+    transform 1.2s ease;
+}
+
+.story-chapter.story-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* PC表示 */
+
+@media (min-width: 768px) {
+  .story-section {
+    padding: 90px 40px 60px;
+  }
+
+  .story-section .story-chapter {
+    min-height: 45vh;
+  }
+}
+
+/* アニメーション軽減設定 */
+
+@media (prefers-reduced-motion: reduce) {
+  .story-chapter.story-pending {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
