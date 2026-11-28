@@ -1181,3 +1181,99 @@ body:has(.db-dialog[open]) {
   }
 
 }
+
+
+/* =================================
+   CHARACTER CREATOR PROFILE
+================================= */
+
+.db-creator {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #685326;
+}
+
+.db-creator-label {
+  margin-bottom: 12px;
+  color: #c7a653;
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.db-creator-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #1c1b17;
+  border: 1px solid #685326;
+  color: #eee;
+  text-decoration: none;
+  transition:
+    border-color 0.3s,
+    background 0.3s;
+}
+
+.db-creator-link:hover,
+.db-creator-link:focus-visible {
+  background: #26231b;
+  border-color: #ffbf00;
+}
+
+.db-creator-avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: #29251c;
+  border: 1px solid #80652d;
+}
+
+.db-creator-avatar > span {
+  color: #80652d;
+  font-size: 24px;
+  font-family: monospace;
+}
+
+.db-detail .db-creator-avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  object-fit: cover;
+}
+
+.db-detail .db-creator-avatar img[hidden] {
+  display: none;
+}
+
+.db-creator-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.db-creator-info small {
+  display: block;
+  margin-bottom: 5px;
+  color: #999;
+  font-size: 10px;
+}
+
+.db-creator-info strong {
+  display: block;
+  color: #eee;
+  font-size: 17px;
+  letter-spacing: 1px;
+  overflow-wrap: anywhere;
+}
+
+.db-creator-arrow {
+  color: #ffbf00;
+  font-size: 20px;
+}
