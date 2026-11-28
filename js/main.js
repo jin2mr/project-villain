@@ -325,6 +325,93 @@ document.addEventListener("DOMContentLoaded", () => {
   // OPEN CHARACTER PROFILE
   // =================================
 
+  
+  // =================================
+  // CHARACTER CREATOR DATA
+  // =================================
+
+  const creators = {
+
+    jin: {
+      name: "JIN2MR",
+      image: "jin.png",
+      initial: "J",
+      url: "https://s.kyarapu.com/s/68b98fb9e67e4c8427cdc807"
+    },
+
+    umumu: {
+      name: "うむむ",
+      image: "umumu.png",
+      initial: "U",
+      url: "https://s.kyarapu.com/s/69161ae7105f4e8ca00677c7"
+    },
+
+    hyururi: {
+      name: "ひゅるり",
+      image: "hyururi.png",
+      initial: "H",
+      url: "https://s.kyarapu.com/s/69608d4bffaa13cd0e922a21"
+    },
+
+    tadokoro: {
+      name: "田所現場",
+      image: "tadokoro.png",
+      initial: "T",
+      url: "https://s.kyarapu.com/s/6948357416ee1fbfd69c0534"
+    }
+
+  };
+
+  const characterCreators = {
+    karind: creators.jin,
+    zinnia: creators.umumu,
+    noa: creators.jin,
+    mamon: creators.hyururi,
+    lambda: creators.tadokoro,
+    leon: creators.jin
+  };
+
+  function creatorProfile(character) {
+
+    const creator = characterCreators[character.id];
+
+    if (!creator) return "";
+
+    return `
+      <div class="db-creator">
+
+        <div class="db-creator-label">
+          CHARACTER CREATOR
+        </div>
+
+        <a class="db-creator-link"
+           href="${creator.url}"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          <div class="db-creator-avatar">
+            <span>${creator.initial}</span>
+            <img
+              src="images/characters/${creator.image}"
+              alt="${creator.name}"
+              onerror="this.hidden=true"
+            >
+          </div>
+
+          <div class="db-creator-info">
+            <small>キャラクター作者</small>
+            <strong>${creator.name}</strong>
+          </div>
+
+          <span class="db-creator-arrow">↗</span>
+
+        </a>
+
+      </div>
+    `;
+
+  }
+
   function openCharacter(character) {
 
     fileNumber.textContent =
@@ -375,6 +462,8 @@ document.addEventListener("DOMContentLoaded", () => {
       <blockquote>
         ${character.quote}
       </blockquote>
+
+      ${creatorProfile(character)}
 
     `;
 
